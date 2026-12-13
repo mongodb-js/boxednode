@@ -3,7 +3,9 @@
   "version": "3.0.1",
   "description": "Create a shippable binary from a JS file",
   "main": "lib/index.js",
+  "types": "lib/index.d.ts",
   "exports": {
+    "types": "./lib/index.d.ts",
     "require": "./lib/index.js",
     "import": "./.esm-wrapper.mjs"
   },
@@ -16,7 +18,8 @@
   "scripts": {
     "lint": "eslint **/*.ts bin/*.js",
     "test": "npm run lint && npm run build && npm run test-ci",
-    "test-ci": "nyc mocha --colors -r ts-node/register test/*.ts",
+    "test-ci": "npm run test:types && nyc mocha --colors -r ts-node/register test/*.ts",
+    "test:types": "tsc --noEmit --strict --module nodenext --moduleResolution nodenext test/typescript-esm.mts",
     "build": "npm run compile-ts && gen-esm-wrapper . ./.esm-wrapper.mjs",
     "prepack": "npm run build",
     "compile-ts": "tsc -p tsconfig.json",
